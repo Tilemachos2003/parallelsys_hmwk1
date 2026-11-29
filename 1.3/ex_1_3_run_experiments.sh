@@ -12,6 +12,6 @@ for N in 100000 1000000 10000000 100000000; do
     ser=$(echo "$ser + $s" | bc -l); par=$(echo "$par + $p" | bc -l)
   done
   ser=$(echo "$ser / $REPS" | bc -l); par=$(echo "$par / $REPS" | bc -l)
-  printf "%d,%s,%.6f,%.6f,%.3f\n" $N $V $ser $par $(echo "$ser / $par" | bc -l)
+  LC_ALL=C printf "%d,%s,%.6f,%.6f,%.3f\n" $N $V $ser $par $(echo "$ser / $par" | bc -l)
  done
 done

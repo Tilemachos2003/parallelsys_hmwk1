@@ -12,7 +12,7 @@ for P in ex_1_5_bar_pthread ex_1_5_bar_condvar ex_1_5_bar_sense ex_1_5_bar_tree;
      sum=$(echo "$sum + $t" | bc -l)
    done
    avg=$(echo "$sum / $REPS" | bc -l)
-   printf "%s,%d,%d,%.6f,%.3f\n" $P $T $N $avg $(echo "$avg / $N * 1000000" | bc -l)
+   LC_ALL=C printf "%s,%d,%d,%.6f,%.3f\n" $P $T $N $avg $(echo "$avg / $N * 1000000" | bc -l)
   done
  done
 done

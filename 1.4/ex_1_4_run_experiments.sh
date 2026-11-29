@@ -13,7 +13,7 @@ for A in 16 1024 100000; do
       t=$(./ex_1_4_bank $A $TX $P $S $T $SLEEP | sed -n 's/^time_s=//p')
       sum=$(echo "$sum + $t" | bc -l)
     done
-    printf "%d,%d,%d,%s,%d,%.6f\n" $A $TX $P $S $SLEEP $(echo "$sum / $REPS" | bc -l)
+    LC_ALL=C printf "%d,%d,%d,%s,%d,%.6f\n" $A $TX $P $S $SLEEP $(echo "$sum / $REPS" | bc -l)
    done
   done
  done

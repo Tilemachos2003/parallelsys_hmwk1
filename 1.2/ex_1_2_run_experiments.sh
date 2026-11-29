@@ -10,7 +10,7 @@ for T in 1 2 4 8; do
      t=$(./ex_1_2_counter $T $I $M | sed -n 's/.*time_s=\(.*\)/\1/p')
      sum=$(echo "$sum + $t" | bc -l)
    done
-   printf "%d,%d,%s,%.6f\n" $T $I $M $(echo "$sum / $REPS" | bc -l)
+   LC_ALL=C printf "%d,%d,%s,%.6f\n" $T $I $M $(echo "$sum / $REPS" | bc -l)
   done
  done
 done
